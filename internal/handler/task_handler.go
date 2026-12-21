@@ -34,12 +34,7 @@ func (h *TaskHandler) Create(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	jsonData, err := json.Marshal(createdTask)
-	if err != nil {
-		http.Error(w, "Failed to encode task", http.StatusInternalServerError)
-		return
-	}
-
+	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusCreated)
-	w.Write(jsonData)
+	json.NewEncoder(w).Encode(createdTask)
 }
