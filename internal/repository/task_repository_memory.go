@@ -3,7 +3,6 @@ package repository
 import (
 	"context"
 	"sync"
-	"time"
 	"todo/internal/model"
 )
 
@@ -25,8 +24,6 @@ func (r *TaskRepositoryMemory) Create(ctx context.Context, task model.Task) (mod
 	defer r.mu.Unlock()
 
 	task.ID = r.nextID
-	task.CreatedAt = time.Now()
-	task.Done = false
 	r.tasks[r.nextID] = task
 	r.nextID++
 

@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"time"
 	"todo/internal/model"
 	"todo/internal/repository"
 )
@@ -15,5 +16,8 @@ func NewTaskService(repo repository.TaskRepository) *TaskService {
 }
 
 func (s *TaskService) Create(ctx context.Context, task model.Task) (model.Task, error) {
+	task.CreatedAt = time.Now()
+	task.Done = false
+
 	return s.repo.Create(ctx, task)
 }
