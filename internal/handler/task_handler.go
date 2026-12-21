@@ -16,16 +16,22 @@ func NewTaskHandler(service *service.TaskService) *TaskHandler {
 }
 
 func (h *TaskHandler) Create(w http.ResponseWriter, r *http.Request) {
-	task := model.Task{}
-	err := json.NewDecoder(r.Body).Decode(&task)
+	req := CreateTaskRequest{}
+
+	err := json.NewDecoder(r.Body).Decode(&req)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
 
-	if task.Title == "" {
+	if req.Title == "" {
 		http.Error(w, "Title is required", http.StatusBadRequest)
 		return
+	}
+
+	task := model.Task{
+		Title:       req.Title,
+		Description: req.Description,
 	}
 
 	createdTask, err := h.service.Create(task)
