@@ -48,7 +48,7 @@ func (h *TaskHandler) Create(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(createdTask)
 }
 
-func (h *TaskHandler) Get(w http.ResponseWriter, r *http.Request) {
+func (h *TaskHandler) GetTasks(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	tasks, err := h.service.GetTasks(ctx)
 	if err != nil {
