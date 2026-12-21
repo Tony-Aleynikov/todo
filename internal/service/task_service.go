@@ -29,3 +29,7 @@ func (s *TaskService) GetTasks(ctx context.Context) ([]model.Task, error) {
 func (s *TaskService) GetTask(ctx context.Context, id int) (model.Task, error) {
 	return s.repo.GetTask(ctx, id)
 }
+
+func (s *TaskService) Delete(ctx context.Context, id int) error {
+	return s.repo.Delete(ctx, id)
+}

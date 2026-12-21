@@ -54,3 +54,16 @@ func (r *TaskRepositoryMemory) GetTask(ctx context.Context, id int) (model.Task,
 
 	return task, nil
 }
+
+func (r *TaskRepositoryMemory) Delete(ctx context.Context, id int) error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+
+	_, ok := r.tasks[id]
+	if !ok {
+		return ErrTaskNotFound
+	}
+
+	delete(r.tasks, id)
+	return nil
+}
