@@ -42,3 +42,15 @@ func (r *TaskRepositoryMemory) GetTasks(ctx context.Context) ([]model.Task, erro
 
 	return tasks, nil
 }
+
+func (r *TaskRepositoryMemory) GetTask(ctx context.Context, id int) (model.Task, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+
+	task, ok := r.tasks[id]
+	if !ok {
+		return task, ErrTaskNotFound
+	}
+
+	return task, nil
+}

@@ -25,3 +25,7 @@ func (s *TaskService) Create(ctx context.Context, task model.Task) (model.Task, 
 func (s *TaskService) GetTasks(ctx context.Context) ([]model.Task, error) {
 	return s.repo.GetTasks(ctx)
 }
+
+func (s *TaskService) GetTask(ctx context.Context, id int) (model.Task, error) {
+	return s.repo.GetTask(ctx, id)
+}
