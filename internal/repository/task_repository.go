@@ -10,4 +10,5 @@ type TaskRepository interface {
 	GetTasks(ctx context.Context) ([]model.Task, error)
 	GetTask(ctx context.Context, id int) (model.Task, error)
 	Delete(ctx context.Context, id int) error
+	Patch(ctx context.Context, id int) (model.Task, error)
 }
