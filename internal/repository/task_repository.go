@@ -1,7 +1,10 @@
 package repository
 
-import "todo/internal/model"
+import (
+	"context"
+	"todo/internal/model"
+)
 
 type TaskRepository interface {
-	Create(task model.Task) (model.Task, error)
+	Create(ctx context.Context, task model.Task) (model.Task, error)
 }

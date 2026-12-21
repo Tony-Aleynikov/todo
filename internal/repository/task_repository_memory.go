@@ -1,6 +1,7 @@
 package repository
 
 import (
+	"context"
 	"sync"
 	"time"
 	"todo/internal/model"
@@ -19,7 +20,7 @@ func NewTaskRepositoryMemory() *TaskRepositoryMemory {
 	}
 }
 
-func (r *TaskRepositoryMemory) Create(task model.Task) (model.Task, error) {
+func (r *TaskRepositoryMemory) Create(ctx context.Context, task model.Task) (model.Task, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 

@@ -36,7 +36,8 @@ func (h *TaskHandler) Create(w http.ResponseWriter, r *http.Request) {
 		Description: req.Description,
 	}
 
-	createdTask, err := h.service.Create(task)
+	ctx := r.Context()
+	createdTask, err := h.service.Create(ctx, task)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
