@@ -29,3 +29,16 @@ func (r *TaskRepositoryMemory) Create(ctx context.Context, task model.Task) (mod
 
 	return task, nil
 }
+
+func (r *TaskRepositoryMemory) GetTasks(ctx context.Context) ([]model.Task, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+
+	tasks := make([]model.Task, 0, len(r.tasks))
+
+	for _, task := range r.tasks {
+		tasks = append(tasks, task)
+	}
+
+	return tasks, nil
+}
