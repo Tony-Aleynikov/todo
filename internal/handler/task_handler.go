@@ -3,6 +3,7 @@ package handler
 import (
 	"encoding/json"
 	"net/http"
+	"strings"
 	"todo/internal/model"
 	"todo/internal/service"
 )
@@ -24,6 +25,7 @@ func (h *TaskHandler) Create(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	req.Title = strings.TrimSpace(req.Title)
 	if req.Title == "" {
 		http.Error(w, "Title is required", http.StatusBadRequest)
 		return
